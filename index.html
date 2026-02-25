@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>메모(로컬)</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto,Apple SD Gothic Neo,sans-serif;margin:0;background:#0b0b0b;color:#f4f4f4}
+    header{position:sticky;top:0;background:#0b0b0b;padding:14px 14px 10px;border-bottom:1px solid #1f1f1f;z-index:5}
+    .row{display:flex;gap:8px;align-items:center}
+    input,textarea,select,button{font:inherit}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2a2a2a;background:#141414;color:#f4f4f4}
+    textarea{min-height:120px;resize:vertical}
+    button{padding:12px 14px;border-radius:12px;border:1px solid #2a2a2a;background:#1a1a1a;color:#f4f4f4}
+    button.primary{background:#2b6cff;border-color:#2b6cff}
+    button.danger{background:#2a1212;border-color:#3a1d1d}
+    main{padding:14px;max-width:920px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:1fr;gap:10px}
+    .card{border:1px solid #232323;background:#111;border-radius:16px;padding:14px}
+    .meta{opacity:.8;font-size:13px;margin-top:6px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .chip{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid #2a2a2a;background:#151515;opacity:.95}
+    .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .thumbs img{width:78px;height:78px;object-fit:cover;border-radius:12px;border:1px solid #2a2a2a}
+    .two{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:900px){.two{grid-template-columns:360px 1fr}}
+    .small{font-size:12px;opacity:.75}
+    .split{display:flex;gap:10px}
+    .split > *{flex:1}
+    .spacer{height:10px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <input id="q" placeholder="검색 (제목/내용/태그)" />
+    <button id="newBtn" class="primary">새 메모</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="row">
+    <select id="tagFilter">
+      <option value="">태그 전체</option>
+    </select>
+    <label class="small"><input type="checkbox" id="pinOnly"> 핀만</label>
+    <span class="small" id="status"></span>
+  </div>
+</header>
+
+<main>
+  <div class="two">
+    <section class="card" id="editor">
+      <h3 id="formTitle" style="margin:0 0 10px;">새 메모</h3>
+      <div class="grid">
+        <input id="title" placeholder="제목" />
+        <textarea id="content" placeholder="내용"></textarea>
+        <input id="tags" placeholder="태그 (쉼표로 구분: 업무,아이디어,GMP)" />
+        <div class="row">
+          <label class="small"><input type="checkbox" id="pinned"> 핀</label>
+          <span class="small" id="photoHint">사진은 자동으로 줄여 저장돼요</span>
+        </div>
+        <input id="photos" type="file" accept="image/*" multiple />
+        <div class="thumbs" id="photoPreview"></div>
+        <div class="row">
+          <button id="saveBtn" class="primary">저장</button>
+          <button id="cancelBtn">취소</button>
+          <button id="deleteBtn" class="danger" style="margin-left:auto;display:none;">삭제</button>
+        </div>
+        <div class="small">※ 아이폰 저장공간에 따라 사진이 너무 많으면 느려질 수 있어요. (참고용이면 OK)</div>
+      </div>
+    </section>
+
+    <section class="grid" id="list"></section>
+  </div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
